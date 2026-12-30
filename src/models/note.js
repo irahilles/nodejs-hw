@@ -39,4 +39,6 @@ const noteSchema = new Schema(
 
 export default noteSchema;
 
+noteSchema.index({ tags: 1, search: 1 });
+
 export const Note = model('Note', noteSchema);
