@@ -1,16 +1,16 @@
 import { Joi, Segments } from 'celebrate';
 import { isValidObjectId } from 'mongoose';
-import { tags } from '../constants/tags.js';
+import { TAGS } from '../constants/tags.js';
 
 export const getAllNotesSchema = {
   [Segments.QUERY]: Joi.object({
     page: Joi.number().integer().min(1).default(1),
     perPage: Joi.number().integer().min(5).max(20).default(10),
     tag: Joi.string()
-      .valid(...tags)
+      .valid(...TAGS)
       .messages({
         'string.base': 'Tag must be a string',
-        'any.only': `Tag must be one of: ${tags.join(', ')}`,
+        'any.only': `Tag must be one of: ${TAGS.join(', ')}`,
       }),
     search: Joi.string().trim().allow(''),
     sortBy: Joi.string().valid('_id'),
@@ -40,10 +40,10 @@ export const createNoteSchema = {
       'string.base': 'Content must be a string',
     }),
     tag: Joi.string()
-      .valid(...tags)
+      .valid(...TAGS)
       .messages({
         'string.base': 'Tag must be a string',
-        'any.only': `Tag must be one of: ${tags.join(', ')}`,
+        'any.only': `Tag must be one of: ${TAGS.join(', ')}`,
       }),
   }),
 };
@@ -60,10 +60,10 @@ export const updateNoteSchema = {
       'string.base': 'Content must be a string',
     }),
     tag: Joi.string()
-      .valid(...tags)
+      .valid(...TAGS)
       .messages({
         'string.base': 'Tag must be a string',
-        'any.only': `Tag must be one of: ${tags.join(', ')}`,
+        'any.only': `Tag must be one of: ${TAGS.join(', ')}`,
       }),
   })
     .min(1)
