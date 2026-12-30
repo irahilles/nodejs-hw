@@ -13,6 +13,8 @@ export const getAllNotesSchema = {
         'any.only': `Tag must be one of: ${tags.join(', ')}`,
       }),
     search: Joi.string().trim().allow(''),
+    sortBy: Joi.string().valid('_id'),
+    sortOrder: Joi.string().valid('asc', 'desc'),
   }),
 };
 
