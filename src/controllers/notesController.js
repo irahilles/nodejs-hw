@@ -15,7 +15,7 @@ export const getAllNotes = async (req, res) => {
   const notesQuery = Note.find();
 
   if (tag) {
-    notesQuery.where('tags').equals(tag);
+    notesQuery.where('tag').equals(tag);
   }
   if (search) {
     notesQuery.where({
@@ -26,7 +26,7 @@ export const getAllNotes = async (req, res) => {
     });
   }
 
-  const [totalItems, notes] = await Promise.all([
+  const [totalNotes, notes] = await Promise.all([
     notesQuery.clone().countDocuments(),
     notesQuery
       .skip(skip)
@@ -34,9 +34,9 @@ export const getAllNotes = async (req, res) => {
       .sort({ [sortBy]: sortOrder }),
   ]);
 
-  const totalPages = Math.ceil(totalItems / perPage);
+  const totalPages = Math.ceil(totalNotes / perPage);
 
-  res.status(200).json({ page, perPage, totalItems, totalPages, notes });
+  res.status(200).json({ page, perPage, totalNotes, totalPages, notes });
 };
 
 export const getNoteById = async (req, res) => {
@@ -55,7 +55,7 @@ export const createNote = async (req, res) => {
 
 export const deleteNote = async (req, res) => {
   const { noteId } = req.params;
-  const note = await Note.findOneAndDelete({ id: noteId });
+  const note = await Note.findOneAndDelete({ _id: noteId });
   if (!note) {
     throw createHttpError(404, 'Note not found');
   }
@@ -64,8 +64,8 @@ export const deleteNote = async (req, res) => {
 };
 
 export const updateNote = async (req, res) => {
-  const { noteId } = await req.params;
-  const note = Note.findOneAndUpdate({ id: noteId }, req.body, {
+  const { noteId } = req.params;
+  const note = await Note.findOneAndUpdate({ _id: noteId }, req.body, {
     returnDocument: 'after',
   });
   if (!note) {
